@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latin Swing | Live Latin Music &amp; Nightlife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sunset-warm: #E8A89A;
+      --sunset-dusk: #C46D82;
+      --twilight-purple: #4A256E;
+      --deep-purple: #22144A;
+      --deep-blue: #08102B;
+      --card-glass: rgba(11, 14, 38, 0.72);
+      --card-solid: rgba(15, 19, 50, 0.88);
+      --accent-periwinkle: #B8C0FF;
+      --accent-lavender: #E0AAFF;
+      --white: #FFFFFF;
+      --text-soft: #F3F4F6;
+      --border-subtle: rgba(224, 170, 255, 0.28);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --max-w: 540px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--white);
+      background-color: var(--deep-blue);
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(
+        180deg,
+        #C97A7E 0%,
+        #A65378 14%,
+        #763876 30%,
+        #48226B 50%,
+        #1F154A 74%,
+        #08102B 100%
+      );
+      color: var(--white);
+      line-height: 1.56;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-about {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 18px 52px;
+      overflow: hidden;
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 0;
+    }
+
+    .hero-bg-photo:not([src]),
+    .hero-bg-photo[src=""] {
+      display: none;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(166, 83, 120, 0.16) 0%,
+        rgba(72, 34, 107, 0.28) 55%,
+        rgba(31, 21, 74, 0.78) 100%
+      );
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-card {
+      background: var(--card-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: 0 24px 50px rgba(8, 16, 43, 0.48);
+      text-align: center;
+    }
+
+    .band-logo {
+      display: block;
+      max-width: 190px;
+      max-height: 110px;
+      width: auto;
+      height: auto;
+      margin: 0 auto 18px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .band-logo:not([src]),
+    .band-logo[src=""] {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sunset-warm);
+      background: rgba(72, 34, 107, 0.76);
+      border: 1px solid rgba(232, 168, 154, 0.36);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      color: var(--white);
+      text-shadow: 0 2px 14px rgba(8, 16, 43, 0.72);
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .about-text {
+      font-size: 0.96rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+      max-width: 60ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .rhythm-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .rhythm-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--white);
+      background: rgba(118, 56, 118, 0.55);
+      border: 1px solid rgba(224, 170, 255, 0.32);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      text-align: left;
+      background: rgba(8, 16, 43, 0.55);
+      border: 1px solid rgba(224, 170, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .about-highlight-row strong {
+      color: var(--sunset-warm);
+      font-weight: 700;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6A378C, #2A1B5E);
+      color: var(--white);
+      border-color: rgba(232, 168, 154, 0.42);
+      box-shadow: 0 10px 24px rgba(14, 10, 40, 0.48);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #7D43A3, #352375);
+    }
+
+    .btn-secondary {
+      background: rgba(11, 14, 38, 0.8);
+      color: var(--sunset-warm);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--sunset-warm);
+      background: rgba(22, 20, 58, 0.96);
+    }
+
+    .section {
+      padding: 44px 18px;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sunset-warm);
+      margin-bottom: 6px;
+    }
+
+    .section h2 {
+      font-size: 1.85rem;
+      line-height: 1.18;
+    }
+
+    .section-sub {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+
+    .flyer-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .flyer-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(8, 16, 43, 0.46);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flyer-card.is-hidden {
+      display: none;
+    }
+
+    .flyer-img-wrap {
+      width: 100%;
+      background: rgba(8, 16, 43, 0.78);
+      cursor: zoom-in;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .flyer-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .video-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(8, 16, 43, 0.48);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #050817;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .video-frame-wrap iframe,
+    .video-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .video-poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 16, 43, 0.15) 0%, rgba(8, 16, 43, 0.62) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .video-frame-wrap:hover .video-poster-overlay {
+      background: linear-gradient(180deg, rgba(8, 16, 43, 0.08) 0%, rgba(8, 16, 43, 0.45) 100%);
+    }
+
+    .play-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #763876, #22144A);
+      border: 2px solid var(--sunset-warm);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease;
+    }
+
+    .video-frame-wrap:hover .play-circle {
+      transform: scale(1.08);
+    }
+
+    .play-triangle {
+      width: 0;
+      height: 0;
+      margin-left: 4px;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-left: 18px solid var(--white);
+    }
+
+    .local-file-note {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 16, 43, 0.92);
+      color: var(--sunset-warm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      gap: 8px;
+    }
+
+    .video-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .video-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .video-desc {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-card {
+      display: block;
+      background: var(--card-solid);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      text-decoration: none;
+      color: var(--white);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .info-card:hover {
+      border-color: var(--accent-lavender);
+      transform: translateY(-2px);
+    }
+
+    .info-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sunset-warm);
+      margin-bottom: 4px;
+    }
+
+    .info-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .info-card-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-periwinkle);
+      word-break: break-word;
+    }
+
+    .form-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: 0 18px 40px rgba(8, 16, 43, 0.52);
+    }
+
+    .form-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--sunset-warm);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(184, 192, 255, 0.28);
+      background: rgba(8, 16, 43, 0.84);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-lavender);
+    }
+
+    textarea.form-control {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      min-height: 22px;
+    }
+
+    .form-status.success {
+      color: #A7F3D0;
+    }
+
+    .form-status.error {
+      color: #FCA5A5;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        max-width: 980px;
+      }
+
+      .hero-about {
+        min-height: 82vh;
+        padding: 56px 28px;
+      }
+
+      .about-card {
+        max-width: 740px;
+        margin: 0 auto;
+        padding: 38px 36px;
+      }
+
+      .band-logo {
+        max-width: 220px;
+        max-height: 125px;
+      }
+
+      h1 {
+        font-size: 2.75rem;
+      }
+
+      .about-highlights {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .action-stack {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .btn {
+        width: auto;
+        min-width: 200px;
+      }
+
+      .section {
+        padding: 56px 28px;
+      }
+
+      .section h2 {
+        font-size: 2.15rem;
+      }
+
+      .flyer-stack {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr 1.35fr;
+        gap: 28px;
+        align-items: start;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .container {
+        max-width: 1140px;
+      }
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 16, 43, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: var(--radius-md);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: #141942;
+      color: var(--white);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 18px 40px;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+    }
+
+    .footer strong {
+      color: var(--sunset-warm);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-about" id="about">
+    <img
+      id="img-background"
+      class="hero-bg-photo"
+      src=""
+      alt="Latin Swing performing live on stage"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="about-card">
+        <img
+          id="img-logo"
+          class="band-logo"
+          src=""
+          alt="Latin Swing Logo"
+        />
+        <span class="eyebrow">Who We Are &amp; What We Do</span>
+        <h1>Latin Swing</h1>
+        <p class="about-text">
+          We are a live Latin band delivering high-energy, dance-packed performances across Dallas and DFW—bringing authentic grooves, tight arrangements, and unforgettable stage energy to every crowd.
+        </p>
+
+        <div class="rhythm-pills" aria-label="Genres we play">
+          <span class="rhythm-pill">Salsa</span>
+          <span class="rhythm-pill">Bachata</span>
+          <span class="rhythm-pill">Merengue</span>
+          <span class="rhythm-pill">Cumbia</span>
+        </div>
+
+        <div class="about-highlights">
+          <div class="about-highlight-row">
+            <strong>Where We Perform:</strong> Nightlife lounges, dance clubs, concert stages, and venues across Dallas &amp; DFW.
+          </div>
+          <div class="about-highlight-row">
+            <strong>Events We Play:</strong> Weekend residencies, salsa festivals, private parties, weddings, and special nights.
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <a class="btn btn-primary" href="#flyers">Upcoming Events</a>
+          <a class="btn btn-secondary" href="#videos">Watch Live</a>
+          <a class="btn btn-secondary" href="#contact">Book &amp; Contact</a>
+          <a
+            id="hero-ig-btn"
+            class="btn btn-secondary"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Follow on Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="flyers">
+      <div class="container">
+        <div class="section-header">
+          <h2>Upcoming Events</h2>
+          <p class="section-sub">Tap or click any flyer to view full screen.</p>
+        </div>
+
+        <div class="flyer-stack">
+          <article class="flyer-card is-hidden" id="card-calendar">
+            <div class="flyer-img-wrap" id="wrap-calendar" data-zoom="">
+              <img
+                id="img-calendar"
+                class="flyer-img"
+                src=""
+                alt="Upcoming event flyer"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <article class="flyer-card is-hidden" id="card-friday">
+            <div class="flyer-img-wrap" id="wrap-friday" data-zoom="">
+              <img
+                id="img-friday"
+                class="flyer-img"
+                src=""
+                alt="Upcoming event flyer"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <article class="flyer-card is-hidden" id="card-saturday">
+            <div class="flyer-img-wrap" id="wrap-saturday" data-zoom="">
+              <img
+                id="img-saturday"
+                class="flyer-img"
+                src=""
+                alt="Upcoming event flyer"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <article class="flyer-card is-hidden" id="card-extra">
+            <div class="flyer-img-wrap" id="wrap-extra" data-zoom="">
+              <img
+                id="img-extra"
+                class="flyer-img"
+                src=""
+                alt="Upcoming event flyer"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="videos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">On Stage</span>
+          <h2>Live Performances</h2>
+          <p class="section-sub">Tap any video to play right here on the page.</p>
+        </div>
+
+        <div class="video-grid" id="video-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Bookings &amp; Inquiries</span>
+          <h2>Get in Touch</h2>
+          <p class="section-sub">Reach out for club residencies, private events, weddings, and festivals.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-cards" id="contact-cards"></div>
+
+          <div class="form-card">
+            <h3 class="form-heading">Send an Inquiry</h3>
+            <p class="form-sub">Your message goes straight to our booking log and email inbox.</p>
+            <form id="inquiry-form" novalidate>
+              <div class="form-group">
+                <label for="lead-name">Name *</label>
+                <input class="form-control" id="lead-name" name="Name" type="text" placeholder="Your full name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="lead-email">Email *</label>
+                <input class="form-control" id="lead-email" name="Email" type="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="lead-phone">Phone (Optional)</label>
+                <input class="form-control" id="lead-phone" name="Phone" type="tel" placeholder="(214) 555-0199" />
+              </div>
+
+              <div class="form-group">
+                <label for="lead-info">Inquiry Info *</label>
+                <textarea class="form-control" id="lead-info" name="Inquiry Info" placeholder="Tell us your event date, venue, or questions..." required></textarea>
+              </div>
+
+              <button class="btn btn-primary" id="submit-btn" type="submit" style="width: 100%;">
+                Submit Inquiry
+              </button>
+              <p class="form-status" id="form-status" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Latin Swing</strong> &bull; Dallas &amp; DFW Live Latin Music</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded flyer view">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close flyer view">&times;</button>
+    <img id="lightboxImg" src="" alt="Expanded flyer" />
+  </div>
+
+  <script>
+    const SHEET_ID = '11LH2tSwep7ZA42rSct9iv6kX1FWugMxR00Wb9g2xiwc';
+    const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Configuration`;
+    let WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbys8RNWUQxh2up1if1vuWNMWeT4IkJceNbDqHqVjWiZTB7kxANmJhpnrds_ckzgLHg7rg/exec';
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function bindLightbox() {
+      document.querySelectorAll('.flyer-img-wrap').forEach((wrap) => {
+        wrap.onclick = () => {
+          const src = wrap.getAttribute('data-zoom');
+          if (!src) return;
+          lightboxImg.src = src;
+          lightbox.classList.add('open');
+        };
+      });
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    bindLightbox();
+
+    document.querySelectorAll('.flyer-img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const card = img.closest('.flyer-card');
+        if (card) card.classList.add('is-hidden');
+      });
+    });
+
+    function toDirectImageUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const trimmed = rawUrl.trim();
+      const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+                        trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+      }
+      if (/^[a-zA-Z0-9_-]{20,}$/.test(trimmed)) {
+        return `https://lh3.googleusercontent.com/d/${trimmed}`;
+      }
+      return trimmed;
+    }
+
+    function applyPhotoSlots(photoMap) {
+      const slots = [
+        { key: '1-background', imgId: 'img-background', wrapId: null, cardId: null },
+        { key: '2-logo', imgId: 'img-logo', wrapId: null, cardId: null },
+        { key: '3-calendar', imgId: 'img-calendar', wrapId: 'wrap-calendar', cardId: 'card-calendar' },
+        { key: '4-friday', imgId: 'img-friday', wrapId: 'wrap-friday', cardId: 'card-friday' },
+        { key: '5-saturday', imgId: 'img-saturday', wrapId: 'wrap-saturday', cardId: 'card-saturday' },
+        { key: '6-extra', imgId: 'img-extra', wrapId: 'wrap-extra', cardId: 'card-extra' }
+      ];
+
+      slots.forEach(({ key, imgId, wrapId, cardId }) => {
+        const directUrl = toDirectImageUrl(photoMap[key] || '');
+        const imgEl = document.getElementById(imgId);
+        const cardEl = cardId ? document.getElementById(cardId) : null;
+        const wrapEl = wrapId ? document.getElementById(wrapId) : null;
+
+        if (!directUrl) {
+          if (imgEl) imgEl.removeAttribute('src');
+          if (wrapEl) wrapEl.setAttribute('data-zoom', '');
+          if (cardEl) cardEl.classList.add('is-hidden');
+          return;
+        }
+
+        if (cardEl) cardEl.classList.remove('is-hidden');
+        if (imgEl) imgEl.src = directUrl;
+        if (wrapEl) wrapEl.setAttribute('data-zoom', directUrl);
+      });
+
+      bindLightbox();
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function activateInlinePlayer(wrap, ytId, title) {
+      if (!wrap || wrap.dataset.playing === 'true') return;
+      wrap.dataset.playing = 'true';
+      wrap.style.cursor = 'default';
+
+      if (window.location.protocol === 'file:') {
+        wrap.innerHTML = `
+          <div class="local-file-note">
+            <strong>Open via GitHub Pages or a local server</strong>
+            <span>YouTube blocks embedded playback (Error 153) when opened directly from a local file:// path.</span>
+          </div>
+        `;
+        return;
+      }
+
+      const originParam = window.location.origin ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+      wrap.innerHTML = `
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&playsinline=1&rel=0&modestbranding=1${originParam}"
+          title="${title.replace(/"/g, '&quot;')}"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      `;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (ch === '"' && inQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          row.push(cell.trim());
+          cell = '';
+        } else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
+          if (ch === '\r') i++;
+          row.push(cell.trim());
+          if (row.some((v) => v !== '')) rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some((v) => v !== '')) rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h) => h.trim());
+      return rows.slice(1).map((r) => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = (r[idx] || '').trim();
+        });
+        return obj;
+      });
+    }
+
+    function renderConfiguration(items) {
+      const videoGrid = document.getElementById('video-grid');
+      const contactCards = document.getElementById('contact-cards');
+      const heroIgBtn = document.getElementById('hero-ig-btn');
+      videoGrid.innerHTML = '';
+      contactCards.innerHTML = '';
+
+      const photoMap = {};
+
+      items.forEach((item) => {
+        const rawType = (item.Type || '').trim();
+        const type = rawType.toLowerCase();
+        const title = item.Title || '';
+        const desc = item.Description || '';
+        const url = item.URL || '';
+
+        if (['1-background', '2-logo', '3-calendar', '4-friday', '5-saturday', '6-extra'].includes(type)) {
+          photoMap[type] = url;
+        } else if (type === 'youtube video') {
+          const ytId = extractYouTubeId(url);
+          if (!ytId) return;
+          const card = document.createElement('article');
+          card.className = 'video-card';
+          card.innerHTML = `
+            <div class="video-frame-wrap" role="button" tabindex="0" aria-label="Play ${title.replace(/"/g, '&quot;')} on this page">
+              <img
+                class="video-poster"
+                src="https://i.ytimg.com/vi/${ytId}/hqdefault.jpg"
+                alt="${title.replace(/"/g, '&quot;')}"
+                loading="lazy"
+              />
+              <div class="video-poster-overlay">
+                <div class="play-circle" aria-hidden="true">
+                  <span class="play-triangle"></span>
+                </div>
+              </div>
+            </div>
+            <div class="video-body">
+              <h3 class="video-title">${title}</h3>
+              <p class="video-desc">${desc}</p>
+            </div>
+          `;
+          const frameWrap = card.querySelector('.video-frame-wrap');
+          frameWrap.addEventListener('click', () => activateInlinePlayer(frameWrap, ytId, title));
+          frameWrap.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              activateInlinePlayer(frameWrap, ytId, title);
+            }
+          });
+          videoGrid.appendChild(card);
+        } else if (type === 'ig profile') {
+          if (heroIgBtn && url) heroIgBtn.href = url;
+          const link = document.createElement('a');
+          link.className = 'info-card';
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.innerHTML = `
+            <div class="info-card-title">${title}</div>
+            <div class="info-card-desc">${desc}</div>
+            <div class="info-card-value">Follow on Instagram &rarr;</div>
+          `;
+          contactCards.appendChild(link);
+        } else if (type === 'email') {
+          const link = document.createElement('a');
+          link.className = 'info-card';
+          link.href = `mailto:${url}`;
+          link.innerHTML = `
+            <div class="info-card-title">${title}</div>
+            <div class="info-card-desc">${desc}</div>
+            <div class="info-card-value">${url}</div>
+          `;
+          contactCards.appendChild(link);
+        } else if (type === 'number') {
+          const digits = url.replace(/[^0-9+]/g, '');
+          const link = document.createElement('a');
+          link.className = 'info-card';
+          link.href = `tel:${digits}`;
+          link.innerHTML = `
+            <div class="info-card-title">${title}</div>
+            <div class="info-card-desc">${desc}</div>
+            <div class="info-card-value">${url}</div>
+          `;
+          contactCards.appendChild(link);
+        } else if (type === 'web app url' && url) {
+          WEB_APP_URL = url;
+        }
+      });
+
+      applyPhotoSlots(photoMap);
+    }
+
+    async function loadConfiguration() {
+      if (window.location.protocol === 'file:') {
+        console.warn('Opened via file:// — open via a local server or GitHub Pages so ConfigurationTable loads dynamically.');
+      }
+
+      try {
+        const res = await fetch(SHEET_CSV_URL + '&_=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const csvText = await res.text();
+        const parsed = parseCSV(csvText);
+        if (parsed && parsed.length > 0) {
+          renderConfiguration(parsed);
+        }
+      } catch (err) {
+        console.warn('Unable to load ConfigurationTable:', err);
+      }
+    }
+
+    const inquiryForm = document.getElementById('inquiry-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const formStatus = document.getElementById('form-status');
+
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    inquiryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nameVal = document.getElementById('lead-name').value.trim();
+      const emailVal = document.getElementById('lead-email').value.trim();
+      const phoneVal = document.getElementById('lead-phone').value.trim();
+      const infoVal = document.getElementById('lead-info').value.trim();
+
+      if (!nameVal || !emailVal || !infoVal) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Please fill out your Name, Email, and Inquiry Info.';
+        return;
+      }
+
+      if (!isValidEmail(emailVal)) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      if (!WEB_APP_URL) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Submission endpoint is not configured yet.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending Inquiry...';
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
+
+      const payload = new URLSearchParams();
+      payload.append('Name', nameVal);
+      payload.append('Email', emailVal);
+      payload.append('Phone', phoneVal);
+      payload.append('Inquiry Info', infoVal);
+
+      try {
+        await fetch(WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: payload.toString()
+        });
+
+        formStatus.className = 'form-status success';
+        formStatus.textContent = 'Thank you! Your inquiry has been recorded and sent.';
+        inquiryForm.reset();
+      } catch (err) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Could not submit your inquiry right now. Please try again or reach out using the contact cards on the left.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Inquiry';
+      }
+    });
+
+    loadConfiguration();
+  </script>
+</body>
+</html>
