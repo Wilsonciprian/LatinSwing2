@@ -6,7 +6,7 @@
   <title>Latin Swing | Live Latin Music &amp; Nightlife</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --sunset-warm: #E8A89A;
@@ -27,7 +27,7 @@
       --max-w: 540px;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -117,9 +117,18 @@
       border-radius: 12px;
     }
 
-    .band-logo:not([src]),
-    .band-logo[src=""] {
-      display: none;
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sunset-warm);
+      background: rgba(72, 34, 107, 0.76);
+      border: 1px solid rgba(232, 168, 154, 0.36);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
     }
 
     h1, h2, h3 {
@@ -129,48 +138,56 @@
       text-shadow: 0 2px 14px rgba(8, 16, 43, 0.72);
     }
 
-    h1.brand-display {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 3.15rem;
-      line-height: 0.98;
-      letter-spacing: 0.02em;
+    h1 {
+      font-size: 2.3rem;
+      line-height: 1.12;
       margin-bottom: 12px;
-      background: linear-gradient(135deg, #FFFFFF 0%, #FFE4DC 48%, #E0AAFF 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 6px 18px rgba(8, 16, 43, 0.82));
-    }
-
-    h1.brand-display::after {
-      content: "";
-      display: block;
-      width: 84px;
-      height: 3px;
-      margin: 12px auto 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--sunset-warm), var(--accent-lavender), transparent);
-    }
-
-    .genre-text {
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--sunset-warm);
-      margin-bottom: 16px;
-      user-select: text;
     }
 
     .about-text {
       font-size: 0.96rem;
       color: var(--text-soft);
-      margin-bottom: 22px;
-      max-width: 62ch;
+      margin-bottom: 16px;
+      max-width: 60ch;
       margin-left: auto;
       margin-right: auto;
+    }
+
+    .rhythm-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .rhythm-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--white);
+      background: rgba(118, 56, 118, 0.55);
+      border: 1px solid rgba(224, 170, 255, 0.32);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      text-align: left;
+      background: rgba(8, 16, 43, 0.55);
+      border: 1px solid rgba(224, 170, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .about-highlight-row strong {
+      color: var(--sunset-warm);
+      font-weight: 700;
     }
 
     .action-stack {
@@ -227,7 +244,17 @@
     }
 
     .section-header {
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sunset-warm);
+      margin-bottom: 6px;
     }
 
     .section h2 {
@@ -235,41 +262,83 @@
       line-height: 1.18;
     }
 
-    .events-table-wrap {
-      width: 100%;
-      overflow-x: auto;
+    .section-sub {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+
+    /* UPCOMING EVENTS TABLE */
+    .events-table-card {
       background: var(--card-solid);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      margin-bottom: 22px;
+      overflow: hidden;
       box-shadow: 0 16px 36px rgba(8, 16, 43, 0.46);
+      margin-bottom: 28px;
+    }
+
+    .events-table-card.is-hidden {
+      display: none;
+    }
+
+    .events-table-wrap {
+      width: 100%;
+      overflow-x: auto;
     }
 
     .events-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 560px;
-      font-size: 0.88rem;
       text-align: left;
+      font-size: 0.92rem;
     }
 
-    .events-table th {
-      padding: 12px 14px;
-      background: rgba(72, 34, 107, 0.68);
-      color: var(--sunset-warm);
-      font-weight: 700;
+    .events-table thead {
+      background: linear-gradient(90deg, rgba(118, 56, 118, 0.52), rgba(34, 20, 74, 0.92));
       border-bottom: 1px solid var(--border-subtle);
     }
 
+    .events-table th {
+      padding: 14px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sunset-warm);
+      white-space: nowrap;
+    }
+
     .events-table td {
-      padding: 12px 14px;
+      padding: 14px 16px;
       color: var(--text-soft);
       border-bottom: 1px solid rgba(224, 170, 255, 0.14);
       vertical-align: top;
     }
 
-    .events-table tr:last-child td {
+    .events-table tbody tr:last-child td {
       border-bottom: none;
+    }
+
+    .events-table tbody tr:hover {
+      background: rgba(118, 56, 118, 0.16);
+    }
+
+    .event-date-cell {
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .event-address-link {
+      color: var(--accent-periwinkle);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-word;
+    }
+
+    .event-address-link:hover {
+      color: var(--sunset-warm);
     }
 
     .flyer-stack {
@@ -450,6 +519,12 @@
       font-size: 1rem;
       font-weight: 700;
       color: var(--sunset-warm);
+      margin-bottom: 4px;
+    }
+
+    .info-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-soft);
       margin-bottom: 6px;
     }
 
@@ -472,6 +547,12 @@
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: 0.86rem;
+      color: var(--text-soft);
       margin-bottom: 18px;
     }
 
@@ -546,8 +627,13 @@
         max-height: 125px;
       }
 
-      h1.brand-display {
-        font-size: 4rem;
+      h1 {
+        font-size: 2.75rem;
+      }
+
+      .about-highlights {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
       }
 
       .action-stack {
@@ -640,11 +726,6 @@
     .footer strong {
       color: var(--sunset-warm);
     }
-
-    .footer a {
-      color: var(--accent-periwinkle);
-      text-decoration: none;
-    }
   </style>
 </head>
 <body>
@@ -653,7 +734,7 @@
     <img
       id="img-background"
       class="hero-bg-photo"
-      src=""
+      src="https://lh3.googleusercontent.com/d/1vxGd618bD-UuziBOPYhkdhjEhmCa9E3g"
       alt="Latin Swing performing live on stage"
     />
     <div class="hero-scrim" aria-hidden="true"></div>
@@ -663,19 +744,35 @@
         <img
           id="img-logo"
           class="band-logo"
-          src=""
+          src="https://lh3.googleusercontent.com/d/1p-Ql1gjbr3q-vTPVDeD3XOUoK6GdbRKr"
           alt="Latin Swing Logo"
         />
-        <h1 class="brand-display">Latin Swing</h1>
-        <p class="genre-text">Salsa &middot; Bachata &middot; Merengue &middot; Cumbia</p>
+        <span class="eyebrow">Who We Are &amp; What We Do</span>
+        <h1>Latin Swing</h1>
         <p class="about-text">
-          We perform at salsa festivals, private parties, corporate events, weddings, quincea&ntilde;eras, birthday celebrations, nightclubs, lounges, concert stages, and venues throughout Texas.
+          We are a live Latin band delivering high-energy, dance-packed performances across Dallas and DFW—bringing authentic grooves, tight arrangements, and unforgettable stage energy to every crowd.
         </p>
+
+        <div class="rhythm-pills" aria-label="Genres we play">
+          <span class="rhythm-pill">Salsa</span>
+          <span class="rhythm-pill">Bachata</span>
+          <span class="rhythm-pill">Merengue</span>
+          <span class="rhythm-pill">Cumbia</span>
+        </div>
+
+        <div class="about-highlights">
+          <div class="about-highlight-row">
+            <strong>Where We Perform:</strong> Nightlife lounges, dance clubs, concert stages, and venues across Dallas &amp; DFW.
+          </div>
+          <div class="about-highlight-row">
+            <strong>Events We Play:</strong> Weekend residencies, salsa festivals, private parties, weddings, and special nights.
+          </div>
+        </div>
 
         <div class="action-stack">
           <a class="btn btn-primary" href="#flyers">Upcoming Events</a>
           <a class="btn btn-secondary" href="#videos">Watch Live</a>
-          <a class="btn btn-secondary" href="#contact">Contact Us</a>
+          <a class="btn btn-secondary" href="#contact">Book &amp; Contact</a>
           <a
             id="hero-ig-btn"
             class="btn btn-secondary"
@@ -695,66 +792,56 @@
       <div class="container">
         <div class="section-header">
           <h2>Upcoming Events</h2>
+          <p class="section-sub">Check our upcoming schedule below, or tap any flyer to view full screen.</p>
         </div>
 
-        <div class="events-table-wrap">
-          <table class="events-table" aria-label="Upcoming events schedule">
-            <thead>
-              <tr>
-                <th>Calendar</th>
-                <th>Every Friday Night</th>
-                <th>Description</th>
-                <th>Address</th>
-              </tr>
-            </thead>
-            <tbody id="events-table-body">
-              <tr>
-                <td>Calendar</td>
-                <td>Every Friday Night</td>
-                <td>Weekly residency with live Latin music.</td>
-                <td>Add venue address in sheet</td>
-              </tr>
-              <tr>
-                <td>Calendar</td>
-                <td>This Coming Wednesday</td>
-                <td>Special Wednesday night appearance.</td>
-                <td>Add venue address in sheet</td>
-              </tr>
-            </tbody>
-          </table>
+        <!-- UPCOMING EVENTS TABLE (Date = Title, Description = Description, Address = URL) -->
+        <div class="events-table-card is-hidden" id="events-table-card">
+          <div class="events-table-wrap">
+            <table class="events-table" aria-label="Upcoming Events">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Address</th>
+                </tr>
+              </thead>
+              <tbody id="events-table-body"></tbody>
+            </table>
+          </div>
         </div>
 
         <div class="flyer-stack">
-          <article class="flyer-card is-hidden" id="card-calendar">
-            <div class="flyer-img-wrap" id="wrap-calendar" data-zoom="">
+          <article class="flyer-card" id="card-calendar">
+            <div class="flyer-img-wrap" id="wrap-calendar" data-zoom="https://lh3.googleusercontent.com/d/13p2xntbNpL0Gyh7oF2pg9vpMQk1pzh7s">
               <img
                 id="img-calendar"
                 class="flyer-img"
-                src=""
+                src="https://lh3.googleusercontent.com/d/13p2xntbNpL0Gyh7oF2pg9vpMQk1pzh7s"
                 alt="Upcoming event flyer"
                 loading="lazy"
               />
             </div>
           </article>
 
-          <article class="flyer-card is-hidden" id="card-friday">
-            <div class="flyer-img-wrap" id="wrap-friday" data-zoom="">
+          <article class="flyer-card" id="card-friday">
+            <div class="flyer-img-wrap" id="wrap-friday" data-zoom="https://lh3.googleusercontent.com/d/1yHx2SdihtZcbLWk6uPU19xhWvy2WAort">
               <img
                 id="img-friday"
                 class="flyer-img"
-                src=""
+                src="https://lh3.googleusercontent.com/d/1yHx2SdihtZcbLWk6uPU19xhWvy2WAort"
                 alt="Upcoming event flyer"
                 loading="lazy"
               />
             </div>
           </article>
 
-          <article class="flyer-card is-hidden" id="card-saturday">
-            <div class="flyer-img-wrap" id="wrap-saturday" data-zoom="">
+          <article class="flyer-card" id="card-saturday">
+            <div class="flyer-img-wrap" id="wrap-saturday" data-zoom="https://lh3.googleusercontent.com/d/1mYVLXUzHpdRin3FG2om_eJA2FMZX_EuJ">
               <img
                 id="img-saturday"
                 class="flyer-img"
-                src=""
+                src="https://lh3.googleusercontent.com/d/1mYVLXUzHpdRin3FG2om_eJA2FMZX_EuJ"
                 alt="Upcoming event flyer"
                 loading="lazy"
               />
@@ -779,7 +866,9 @@
     <section class="section" id="videos">
       <div class="container">
         <div class="section-header">
+          <span class="section-tag">On Stage</span>
           <h2>Live Performances</h2>
+          <p class="section-sub">Tap any video to play right here on the page.</p>
         </div>
 
         <div class="video-grid" id="video-grid"></div>
@@ -789,7 +878,9 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="section-header">
-          <h2>Contact Us</h2>
+          <span class="section-tag">Bookings &amp; Inquiries</span>
+          <h2>Get in Touch</h2>
+          <p class="section-sub">Reach out for club residencies, private events, weddings, and festivals.</p>
         </div>
 
         <div class="contact-layout">
@@ -797,25 +888,26 @@
 
           <div class="form-card">
             <h3 class="form-heading">Send an Inquiry</h3>
+            <p class="form-sub">Your message goes straight to our booking log and email inbox.</p>
             <form id="inquiry-form" novalidate>
               <div class="form-group">
                 <label for="lead-name">Name *</label>
-                <input class="form-control" id="lead-name" name="name" type="text" placeholder="Your full name" required />
+                <input class="form-control" id="lead-name" name="Name" type="text" placeholder="Your full name" required />
               </div>
 
               <div class="form-group">
                 <label for="lead-email">Email *</label>
-                <input class="form-control" id="lead-email" name="email" type="email" placeholder="you@example.com" required />
+                <input class="form-control" id="lead-email" name="Email" type="email" placeholder="you@example.com" required />
               </div>
 
               <div class="form-group">
                 <label for="lead-phone">Phone (Optional)</label>
-                <input class="form-control" id="lead-phone" name="phone" type="tel" placeholder="(214) 555-0199" />
+                <input class="form-control" id="lead-phone" name="Phone" type="tel" placeholder="(214) 555-0199" />
               </div>
 
               <div class="form-group">
                 <label for="lead-info">Inquiry Info *</label>
-                <textarea class="form-control" id="lead-info" name="info" placeholder="Tell us your event date, venue, or questions..." required></textarea>
+                <textarea class="form-control" id="lead-info" name="Inquiry Info" placeholder="Tell us your event date, venue, or questions..." required></textarea>
               </div>
 
               <button class="btn btn-primary" id="submit-btn" type="submit" style="width: 100%;">
@@ -831,7 +923,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p><strong>Latin Swing</strong> &bull; Developer: <a href="https://mftconsultant.com" target="_blank" rel="noopener noreferrer">mftconsultant.com</a></p>
+      <p><strong>Latin Swing</strong> developed by mftconsultant.com</p>
     </div>
   </footer>
 
@@ -844,7 +936,51 @@
     const SHEET_ID = '11LH2tSwep7ZA42rSct9iv6kX1FWugMxR00Wb9g2xiwc';
     const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Configuration`;
     let WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbys8RNWUQxh2up1if1vuWNMWeT4IkJceNbDqHqVjWiZTB7kxANmJhpnrds_ckzgLHg7rg/exec';
-    const FORM_TOKEN = 'replace-with-a-long-random-secret';
+
+    const DEFAULT_CONFIG = [
+      {
+        Type: 'Youtube Video',
+        Title: 'Salsa Festival',
+        Description: '🎶 Proud to perform at Dallas, Texas’ biggest annual summer salsa festival, sharing our passion for Latin music, unforgettable rhythms, and the energy that brings people together.',
+        URL: 'https://youtu.be/A18bQIEyH4k?is=dNyad-OSlpmr9rX0'
+      },
+      {
+        Type: 'Youtube Video',
+        Title: 'Cumbia with Latin Swing',
+        Description: 'Latin Swing bringing the energy and keeping the dance floor alive! 💃🔥 Feel the irresistible rhythm of Cumbia with our version of “Que Nadie Sepa mi Sufrir.” 🎶❤️',
+        URL: 'https://youtu.be/-oVDlTqceDw?is=cYBt0rF--N11hZTQ'
+      },
+      {
+        Type: 'Youtube Video',
+        Title: 'Salsa Quartet Concept',
+        Description: 'Smaller band, same incredible energy! 🔥 Latin Swing Quartet bringing nonstop dancing, powerful rhythms, and the same high-quality live music experience. 🎶💃',
+        URL: 'https://youtu.be/M_PpeADHQs8?is=uJ_PQVYdr_gwjFhn'
+      },
+      {
+        Type: 'IG Profile',
+        Title: 'Follow us on Instagram',
+        Description: 'Daily stories, clips, and behind-the-scenes updates.',
+        URL: 'https://www.instagram.com/reel/DKDit8SSTod/?hvrq=eXRob2JsM3V1OTIw'
+      },
+      {
+        Type: 'Email',
+        Title: 'Send an Email',
+        Description: 'Available for residencies, private events, weddings, and festivals',
+        URL: 'Latinswingdallas@gmail.com'
+      },
+      {
+        Type: 'Number',
+        Title: 'Call us',
+        Description: 'Call to book',
+        URL: '817-715-5551'
+      },
+      {
+        Type: 'Web app URL',
+        Title: 'Web app URL',
+        Description: 'This is the token so the script can write to Inquiries tab',
+        URL: WEB_APP_URL
+      }
+    ];
 
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
@@ -880,49 +1016,42 @@
       });
     });
 
-    function toDirectImageUrl(rawUrl) {
-      if (!rawUrl) return '';
-      const trimmed = rawUrl.trim();
-      const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
-                        trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (fileMatch && fileMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+    async function syncDriveImages() {
+      if (!WEB_APP_URL) return;
+      try {
+        const res = await fetch(WEB_APP_URL + '?action=images&_=' + Date.now(), { cache: 'no-store' });
+        const data = await res.json();
+        if (!data || !data.ok || !data.images) return;
+
+        const slots = [
+          { key: 'background', imgId: 'img-background', wrapId: null, cardId: null },
+          { key: 'logo', imgId: 'img-logo', wrapId: null, cardId: null },
+          { key: 'calendar', imgId: 'img-calendar', wrapId: 'wrap-calendar', cardId: 'card-calendar' },
+          { key: 'friday', imgId: 'img-friday', wrapId: 'wrap-friday', cardId: 'card-friday' },
+          { key: 'saturday', imgId: 'img-saturday', wrapId: 'wrap-saturday', cardId: 'card-saturday' },
+          { key: 'extra', imgId: 'img-extra', wrapId: 'wrap-extra', cardId: 'card-extra' }
+        ];
+
+        slots.forEach(({ key, imgId, wrapId, cardId }) => {
+          const url = data.images[key];
+          const cardEl = cardId ? document.getElementById(cardId) : null;
+          if (!url) {
+            if (cardEl) cardEl.classList.add('is-hidden');
+            return;
+          }
+          if (cardEl) cardEl.classList.remove('is-hidden');
+          const imgEl = document.getElementById(imgId);
+          if (imgEl) imgEl.src = url;
+          if (wrapId) {
+            const wrapEl = document.getElementById(wrapId);
+            if (wrapEl) wrapEl.setAttribute('data-zoom', url);
+          }
+        });
+
+        bindLightbox();
+      } catch (err) {
+        console.warn('Drive sync fallback active:', err);
       }
-      if (/^[a-zA-Z0-9_-]{20,}$/.test(trimmed)) {
-        return `https://lh3.googleusercontent.com/d/${trimmed}`;
-      }
-      return trimmed;
-    }
-
-    function applyPhotoSlots(photoMap) {
-      const slots = [
-        { key: '1-background', imgId: 'img-background', wrapId: null, cardId: null },
-        { key: '2-logo', imgId: 'img-logo', wrapId: null, cardId: null },
-        { key: '3-calendar', imgId: 'img-calendar', wrapId: 'wrap-calendar', cardId: 'card-calendar' },
-        { key: '4-friday', imgId: 'img-friday', wrapId: 'wrap-friday', cardId: 'card-friday' },
-        { key: '5-saturday', imgId: 'img-saturday', wrapId: 'wrap-saturday', cardId: 'card-saturday' },
-        { key: '6-extra', imgId: 'img-extra', wrapId: 'wrap-extra', cardId: 'card-extra' }
-      ];
-
-      slots.forEach(({ key, imgId, wrapId, cardId }) => {
-        const directUrl = toDirectImageUrl(photoMap[key] || '');
-        const imgEl = document.getElementById(imgId);
-        const cardEl = cardId ? document.getElementById(cardId) : null;
-        const wrapEl = wrapId ? document.getElementById(wrapId) : null;
-
-        if (!directUrl) {
-          if (imgEl) imgEl.removeAttribute('src');
-          if (wrapEl) wrapEl.setAttribute('data-zoom', '');
-          if (cardEl) cardEl.classList.add('is-hidden');
-          return;
-        }
-
-        if (cardEl) cardEl.classList.remove('is-hidden');
-        if (imgEl) imgEl.src = directUrl;
-        if (wrapEl) wrapEl.setAttribute('data-zoom', directUrl);
-      });
-
-      bindLightbox();
     }
 
     function extractYouTubeId(url) {
@@ -956,6 +1085,15 @@
           allowfullscreen
         ></iframe>
       `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function parseCSV(text) {
@@ -1002,54 +1140,54 @@
       });
     }
 
-    function renderEventsTable(calendarRows) {
-      const tbody = document.getElementById('events-table-body');
-      if (!tbody || !calendarRows.length) return;
-      tbody.innerHTML = '';
-      calendarRows.forEach((row) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${row.Type || 'Calendar'}</td>
-          <td>${row.Title || ''}</td>
-          <td>${row.Description || ''}</td>
-          <td>${row.URL || ''}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
     function renderConfiguration(items) {
       const videoGrid = document.getElementById('video-grid');
       const contactCards = document.getElementById('contact-cards');
       const heroIgBtn = document.getElementById('hero-ig-btn');
+      const eventsTableCard = document.getElementById('events-table-card');
+      const eventsTableBody = document.getElementById('events-table-body');
+
       videoGrid.innerHTML = '';
       contactCards.innerHTML = '';
-
-      const photoMap = {};
-      const calendarRows = [];
+      eventsTableBody.innerHTML = '';
+      let eventCount = 0;
 
       items.forEach((item) => {
-        const rawType = (item.Type || '').trim();
-        const type = rawType.toLowerCase();
+        const type = (item.Type || '').toLowerCase().trim();
         const title = item.Title || '';
         const desc = item.Description || '';
         const url = item.URL || '';
 
-        if (['1-background', '2-logo', '3-calendar', '4-friday', '5-saturday', '6-extra'].includes(type)) {
-          photoMap[type] = url;
-        } else if (type === 'calendar') {
-          calendarRows.push(item);
+        if (
+          type === 'upcoming event' ||
+          type === 'upcoming events' ||
+          type === 'event' ||
+          type === 'events'
+        ) {
+          const tr = document.createElement('tr');
+          const isHttpLink = /^https?:\/\//i.test(url.trim());
+          const addressHtml = isHttpLink
+            ? `<a class="event-address-link" href="${escapeHtml(url.trim())}" target="_blank" rel="noopener noreferrer">${escapeHtml(url.trim())}</a>`
+            : escapeHtml(url);
+
+          tr.innerHTML = `
+            <td class="event-date-cell">${escapeHtml(title)}</td>
+            <td>${escapeHtml(desc)}</td>
+            <td>${addressHtml}</td>
+          `;
+          eventsTableBody.appendChild(tr);
+          eventCount++;
         } else if (type === 'youtube video') {
           const ytId = extractYouTubeId(url);
           if (!ytId) return;
           const card = document.createElement('article');
           card.className = 'video-card';
           card.innerHTML = `
-            <div class="video-frame-wrap" role="button" tabindex="0" aria-label="Play ${title.replace(/"/g, '&quot;')} on this page">
+            <div class="video-frame-wrap" role="button" tabindex="0" aria-label="Play ${escapeHtml(title)} on this page">
               <img
                 class="video-poster"
                 src="https://i.ytimg.com/vi/${ytId}/hqdefault.jpg"
-                alt="${title.replace(/"/g, '&quot;')}"
+                alt="${escapeHtml(title)}"
                 loading="lazy"
               />
               <div class="video-poster-overlay">
@@ -1059,8 +1197,8 @@
               </div>
             </div>
             <div class="video-body">
-              <h3 class="video-title">${title}</h3>
-              <p class="video-desc">${desc}</p>
+              <h3 class="video-title">${escapeHtml(title)}</h3>
+              <p class="video-desc">${escapeHtml(desc)}</p>
             </div>
           `;
           const frameWrap = card.querySelector('.video-frame-wrap');
@@ -1080,7 +1218,8 @@
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
           link.innerHTML = `
-            <div class="info-card-title">${title || 'Follow us on Instagram'}</div>
+            <div class="info-card-title">${escapeHtml(title)}</div>
+            <div class="info-card-desc">${escapeHtml(desc)}</div>
             <div class="info-card-value">Follow on Instagram &rarr;</div>
           `;
           contactCards.appendChild(link);
@@ -1089,8 +1228,9 @@
           link.className = 'info-card';
           link.href = `mailto:${url}`;
           link.innerHTML = `
-            <div class="info-card-title">${title || 'Send an Email'}</div>
-            <div class="info-card-value">${url}</div>
+            <div class="info-card-title">${escapeHtml(title)}</div>
+            <div class="info-card-desc">${escapeHtml(desc)}</div>
+            <div class="info-card-value">${escapeHtml(url)}</div>
           `;
           contactCards.appendChild(link);
         } else if (type === 'number') {
@@ -1099,7 +1239,9 @@
           link.className = 'info-card';
           link.href = `tel:${digits}`;
           link.innerHTML = `
-            <div class="info-card-value">${url}</div>
+            <div class="info-card-title">${escapeHtml(title)}</div>
+            <div class="info-card-desc">${escapeHtml(desc)}</div>
+            <div class="info-card-value">${escapeHtml(url)}</div>
           `;
           contactCards.appendChild(link);
         } else if (type === 'web app url' && url) {
@@ -1107,14 +1249,15 @@
         }
       });
 
-      applyPhotoSlots(photoMap);
-      renderEventsTable(calendarRows);
+      if (eventCount > 0) {
+        eventsTableCard.classList.remove('is-hidden');
+      } else {
+        eventsTableCard.classList.add('is-hidden');
+      }
     }
 
     async function loadConfiguration() {
-      if (window.location.protocol === 'file:') {
-        console.warn('Opened via file:// — open via a local server or GitHub Pages so ConfigurationTable loads dynamically.');
-      }
+      renderConfiguration(DEFAULT_CONFIG);
 
       try {
         const res = await fetch(SHEET_CSV_URL + '&_=' + Date.now(), { cache: 'no-store' });
@@ -1125,8 +1268,10 @@
           renderConfiguration(parsed);
         }
       } catch (err) {
-        console.warn('Unable to load ConfigurationTable:', err);
+        console.warn('Using bundled configuration fallback:', err);
       }
+
+      syncDriveImages();
     }
 
     const inquiryForm = document.getElementById('inquiry-form');
@@ -1168,20 +1313,18 @@
       formStatus.className = 'form-status';
       formStatus.textContent = '';
 
-      const payload = {
-        token: FORM_TOKEN,
-        name: nameVal,
-        email: emailVal,
-        phone: phoneVal,
-        info: infoVal
-      };
+      const payload = new URLSearchParams();
+      payload.append('Name', nameVal);
+      payload.append('Email', emailVal);
+      payload.append('Phone', phoneVal);
+      payload.append('Inquiry Info', infoVal);
 
       try {
         await fetch(WEB_APP_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: payload.toString()
         });
 
         formStatus.className = 'form-status success';
