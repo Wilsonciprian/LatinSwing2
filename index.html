@@ -1029,11 +1029,60 @@
       );
     }
 
+    function parseEventDate(rawDate) {
+      const text = String(rawDate || '').trim();
+      if (!text) return null;
+
+      // Match YYYY-MM-DD or YYYY/MM/DD
+      const isoMatch = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+      if (isoMatch) {
+        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      }
+
+      // Match MM/DD/YYYY or M/D/YYYY (with optional trailing time)
+      const usMatch = text.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+.*)?$/);
+      if (usMatch) {
+        return new Date(Number(usMatch[3]), Number(usMatch[1]) - 1, Number(usMatch[2]));
+      }
+
+      const parsed = new Date(text);
+      return Number.isNaN(parsed.getTime()) ? null : parsed;
+    }
+
+    function isUpcomingOrRecurringEvent(rawDate) {
+      const text = String(rawDate || '').trim();
+      if (!text) return true;
+
+      const parsedDate = parseEventDate(text);
+      if (!parsedDate) {
+        // Keep recurring/non-date labels (e.g., "Every Friday Night")
+        return true;
+      }
+
+      const today = new Date();
+      const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const startOfEventDay = new Date(parsedDate.getFullYear(), parsedDate.getMonth(), parsedDate.getDate());
+      return startOfEventDay >= startOfToday;
+    }
+
     function renderEventsTable(eventRows) {
       const tbody = document.getElementById('events-table-body');
-      if (!tbody || !eventRows.length) return;
+      if (!tbody) return;
       tbody.innerHTML = '';
-      eventRows.forEach((row) => {
+
+      const filteredRows = (eventRows || []).filter((row) => isUpcomingOrRecurringEvent(row.Title || ''));
+
+      if (!filteredRows.length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.textContent = 'No upcoming events scheduled right now.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      filteredRows.forEach((row) => {
         const dateVal = row.Title || '';
         const descVal = row.Description || '';
         const rawUrl = (row.URL || '').trim();
